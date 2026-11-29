@@ -20,6 +20,8 @@
 
   --card-radius: 4px;
 
+  --dot-size: 0.5rem;
+
   color-scheme: light dark;
 }
 
@@ -98,7 +100,8 @@ a:hover {
 }
 
 .intro,
-.projects {
+.projects,
+.experience {
   margin-bottom: var(--space-160);
 }
 
@@ -118,7 +121,7 @@ a:hover {
   color: var(--color-primary);
 }
 
-.projects-intro {
+.section-intro {
   margin-bottom: var(--space-60);
 }
 
@@ -130,14 +133,16 @@ a:hover {
 }
 
 .card-title {
-  display: flex;
-  align-items: center;
-  gap: var(--space-8);
   margin-bottom: var(--space-8);
 }
 
+.card-title-end {
+  white-space: nowrap;
+}
+
 .card-icon {
-  flex-shrink: 0;
+  margin-left: 0.25rem;
+  vertical-align: -0.15em;
 }
 
 .card-grid {
@@ -158,6 +163,49 @@ a:hover {
 .card-featured:hover .card-text,
 .card-featured:focus-visible .card-text {
   color: var(--color-primary);
+}
+
+.timeline {
+  --dot-size: 0.5rem;
+  position: relative;
+  display: grid;
+  gap: var(--space-60);
+  padding-left: var(--space-24);
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 0.75rem;
+  bottom: 0;
+  left: 0.25rem;
+  width: 1px;
+  background: var(--color-chrome);
+}
+
+.timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  left: calc(-1 * var(--space-24));
+  width: var(--dot-size);
+  height: var(--dot-size);
+  border-radius: 50%;
+  background: var(--color-chrome);
+}
+
+.timeline-date {
+  color: var(--color-primary);
+}
+
+.timeline-title {
+  margin-bottom: var(--space-8);
 }
 
 .footer-contact {
@@ -201,6 +249,10 @@ a:hover {
   }
 
   .card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline-item {
     grid-template-columns: 1fr;
   }
 
