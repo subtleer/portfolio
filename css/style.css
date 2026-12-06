@@ -1,26 +1,22 @@
 :root {
   --color-background: #ffffff;
-  --color-primary: #202122;
-  --color-secondary: #666970;
-  --color-chrome: #eeeff2;
+  --color-text-primary: #202122;
+  --color-text-secondary: #666970;
+  --color-border: #eeeff2;
 
   --font-family-sans: "Geist", system-ui, sans-serif;
   --font-family-serif: "Source Serif 4", Georgia, serif;
-  --font-size-small: 0.875rem;
-  --font-size-regular: 1rem;
-  --font-size-medium: 1.5rem;
-  --font-size-large: 1.75rem;
+  --font-size-body: 1rem;
+  --font-size-h1: 1.75rem;
+  --font-size-h2: 1.5rem;
 
   --space-8: 0.5rem;
   --space-16: 1rem;
   --space-24: 1.5rem;
   --space-40: 2.5rem;
   --space-60: 3.75rem;
-  --space-160: 10rem;
 
-  --card-radius: 4px;
-
-  --dot-size: 0.5rem;
+  --radius-4: 4px;
 
   color-scheme: light dark;
 }
@@ -28,9 +24,9 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --color-background: #111213;
-    --color-primary: #ececed;
-    --color-secondary: #9a9da5;
-    --color-chrome: #26282b;
+    --color-text-primary: #ececed;
+    --color-text-secondary: #9a9da5;
+    --color-border: #26282b;
   }
 }
 
@@ -41,9 +37,9 @@
 body {
   margin: 0;
   background: var(--color-background);
-  color: var(--color-primary);
+  color: var(--color-text-primary);
   font-family: var(--font-family-sans);
-  font-size: var(--font-size-regular);
+  font-size: var(--font-size-body);
   line-height: 1.5;
 }
 
@@ -61,34 +57,41 @@ p {
   font-weight: 400;
 }
 
-h1 {
-  margin-bottom: var(--space-8);
-  font-family: var(--font-family-serif);
-  font-size: var(--font-size-large);
-}
-
+h1,
 h2 {
   margin-bottom: var(--space-8);
   font-family: var(--font-family-serif);
-  font-size: var(--font-size-medium);
+}
+
+h1 {
+  font-size: var(--font-size-h1);
+}
+
+h2 {
+  font-size: var(--font-size-h2);
 }
 
 h3 {
-  font-size: var(--font-size-regular);
+  font-size: 1rem;
   font-weight: 500;
   letter-spacing: 0.015em;
 }
 
 p {
-  color: var(--color-secondary);
+  color: var(--color-text-secondary);
 }
 
 a {
-  color: var(--color-primary);
+  color: var(--color-text-primary);
 }
 
 a:hover {
   text-decoration: none;
+}
+
+.profile-name,
+.timeline-date {
+  color: var(--color-text-primary);
 }
 
 .container {
@@ -102,7 +105,11 @@ a:hover {
 .intro,
 .projects,
 .experience {
-  margin-bottom: var(--space-160);
+  margin-bottom: 10rem;
+}
+
+.section-intro {
+  margin-bottom: var(--space-60);
 }
 
 .profile {
@@ -117,19 +124,11 @@ a:hover {
   border-radius: 50%;
 }
 
-.profile-name {
-  color: var(--color-primary);
-}
-
-.section-intro {
-  margin-bottom: var(--space-60);
-}
-
 .card {
   display: block;
   padding: var(--space-16);
-  border: 1px solid var(--color-chrome);
-  border-radius: var(--card-radius);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-4);
 }
 
 .card-header {
@@ -142,25 +141,16 @@ a:hover {
   flex-shrink: 0;
   width: 3rem;
   height: 3rem;
-  border: 1px solid var(--color-chrome);
-  border-radius: var(--card-radius);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-4);
   object-fit: cover;
 }
 
-.card-heading {
+.card > .card-heading {
   display: flex;
   align-items: baseline;
   gap: var(--space-8);
   margin-bottom: var(--space-8);
-}
-
-.card-header .card-heading {
-  display: block;
-  margin-bottom: 0;
-}
-
-.card-title {
-  margin-bottom: 0;
 }
 
 .card-title-end {
@@ -183,16 +173,13 @@ a:hover {
   text-decoration: none;
 }
 
-.card-featured .card-text,
-.card-featured .card-year {
+.card-featured p {
   transition: color 0.15s ease;
 }
 
-.card-featured:hover .card-text,
-.card-featured:hover .card-year,
-.card-featured:focus-visible .card-text,
-.card-featured:focus-visible .card-year {
-  color: var(--color-primary);
+.card-featured:hover,
+.card-featured:focus-visible {
+  --color-text-secondary: var(--color-text-primary);
 }
 
 .timeline {
@@ -206,11 +193,11 @@ a:hover {
 .timeline::before {
   content: "";
   position: absolute;
-  top: 0.75rem;
+  top: calc(0.5rem + var(--dot-size) / 2);
   bottom: 0;
-  left: 0.25rem;
+  left: calc(var(--dot-size) / 2);
   width: 1px;
-  background: var(--color-chrome);
+  background: var(--color-border);
 }
 
 .timeline-item {
@@ -227,11 +214,7 @@ a:hover {
   width: var(--dot-size);
   height: var(--dot-size);
   border-radius: 50%;
-  background: var(--color-chrome);
-}
-
-.timeline-date {
-  color: var(--color-primary);
+  background: var(--color-border);
 }
 
 .timeline-title {
@@ -243,8 +226,7 @@ a:hover {
 }
 
 .footer-icon {
-  margin-left: 0.25em;
-  margin-right: 0.25em;
+  margin-inline: 0.25em;
   vertical-align: -0.2em;
 }
 
@@ -256,26 +238,22 @@ a:hover {
 
 @media (max-width: 40rem) {
   :root {
-    --font-size-regular: 0.875rem;
-    --font-size-medium: 1.25rem;
-    --font-size-large: 1.5rem;
-  }
-
-  h3 {
-    font-size: 1rem;
+    --font-size-body: 0.875rem;
+    --font-size-h1: 1.5rem;
+    --font-size-h2: 1.25rem;
   }
 
   .container {
     padding-top: var(--space-60);
   }
 
+  .profile {
+    gap: var(--space-8);
+  }
+
   .profile-avatar {
     width: 2.5rem;
     height: 2.5rem;
-  }
-
-  .profile {
-    gap: var(--space-8);
   }
 
   .card-grid {
