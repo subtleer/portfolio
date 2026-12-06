@@ -132,8 +132,35 @@ a:hover {
   border-radius: var(--card-radius);
 }
 
-.card-title {
+.card-header {
+  display: flex;
+  gap: var(--space-8);
+  margin-bottom: var(--space-16);
+}
+
+.card-logo {
+  flex-shrink: 0;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid var(--color-chrome);
+  border-radius: var(--card-radius);
+  object-fit: cover;
+}
+
+.card-heading {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-8);
   margin-bottom: var(--space-8);
+}
+
+.card-header .card-heading {
+  display: block;
+  margin-bottom: 0;
+}
+
+.card-title {
+  margin-bottom: 0;
 }
 
 .card-title-end {
@@ -156,12 +183,15 @@ a:hover {
   text-decoration: none;
 }
 
-.card-featured .card-text {
+.card-featured .card-text,
+.card-featured .card-year {
   transition: color 0.15s ease;
 }
 
 .card-featured:hover .card-text,
-.card-featured:focus-visible .card-text {
+.card-featured:hover .card-year,
+.card-featured:focus-visible .card-text,
+.card-featured:focus-visible .card-year {
   color: var(--color-primary);
 }
 
